@@ -4,6 +4,16 @@ All notable public changes are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+
+- The `hook-master` pin in `pyproject.toml` moves from `75e1aef` to `b9e15ec`. The README has documented the
+  exit-code-preserving `commandWindows` wrapper for Codex on Windows since 2026-11-02, but the pinned commit predates
+  it, so an installation from the pin generated the unwrapped form. `tests/test_codex_powershell.py` now asserts the
+  wrapper itself and fails against the old pin.
+  The pin step spans 20 `hook-master` commits, so it also brings: a stricter consent check (`consented` counts only
+  when it is the JSON value `true`; a malformed consent file yields an empty allowlist), quoting of interpreter paths
+  with spaces for Claude, Kimi and agy, and the new canonical script `lock_edit_guard`.
+
 ### Inbox: messages to running sessions (T-20261115-953740822)
 
 - **New `[inbox]` (off by default)**: `memoryhooker/inbox.py` delivers message files `<target>--*.md` from a host-local folder (default `~/.agent-inbox`) into a running session via `additionalContext`. The target is `<actor>` (any session) or `<actor>.<sid8>` (exactly one session). The first session to rename the file into `read/` wins, so a message is never delivered twice, and `read/<file>.ack.json` serves as the receipt. Every message is marked as a message, not user input and not an approval.
